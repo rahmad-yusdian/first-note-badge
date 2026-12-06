@@ -23,7 +23,7 @@ const picturePath = join(outputDir, "entry.png");
 mkdirSync(outputDir, { recursive: true });
 
 const result = spawnSync("python3", [generator], {
-  cwd: repoDir,
+  cwd: outputDir,
   encoding: "utf8",
   env: { LC_ALL: "C.UTF-8", PATH: "/usr/local/bin:/usr/bin:/bin" },
   timeout: 50000,

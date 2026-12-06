@@ -22,7 +22,11 @@ and melody stay exactly as the site drew them.
 Output: 1024x1024 PNG, well under 1 MiB. Deterministic: same input
 bytes give the same output bytes.
 """
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
 
 W, H = 1024, 1024
 NAVY = (10, 17, 40)
@@ -40,7 +44,7 @@ def font(path, size):
 
 
 def main():
-    src = Image.open("passport.png").convert("RGB")
+    src = Image.open(HERE / "passport.png").convert("RGB")
     assert src.size == (1240, 1780), src.size
 
     # Three bands of the passport, full width, at the site's own scale.
